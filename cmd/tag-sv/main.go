@@ -97,6 +97,7 @@ func run(a app.Config, v string) error {
 	output := strings.Join(tags, ",")
 
 	if a.OutputFile != "" {
+		//nolint:gosec // G306: 0644 intentional as output contains non-sensitive version tags
 		return os.WriteFile(filepath.Clean(a.OutputFile), []byte(output), FilePermLax)
 	}
 
